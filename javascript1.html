@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counter</title>
+  <style>
+    #btn,#btn2,#btn3{
+      padding:10px;
+      font-size:20px;
+      margin:10px;
+      cursor:pointer;
+      color:white;
+      border:none;
+      border-radius:5px;
+    }
+    #btn:hover,#btn2:hover,#btn3:hover{
+      opacity:0.8;
+    }
+    #btn{ background-color:rgb(8, 146, 8); }
+    #btn2{ background-color:rgb(255, 0, 0); }
+    #btn3{ background-color:rgb(135, 131, 131); }
+
+    #count{
+      font-size:40px;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .container{
+      background-color: blue;
+      color:white;
+      margin:50px auto;
+      padding:50px;
+      width:50%;
+      text-align:center;
+      border-radius:10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p id="count">0</p>   
+    <button id="btn">Increase</button>
+    <button id="btn2">Decrease</button>
+    <button id="btn3">Reset</button>
+  </div>
+
+  <script>
+    let count = 0;
+    const display = document.getElementById("count");
+
+    const updateDisplay = () => {
+      display.innerHTML = count;
+      display.style.transform = "scale(1.2)";
+      display.style.color = count > 0 ? "maroon" : "white";
+      setTimeout(() => {
+        display.style.transform = "scale(1)";
+        display.style.color = "white";
+      }, 200);
+    };
+
+    document.getElementById("btn").addEventListener("click", () => {
+      count++;
+      updateDisplay();
+    });
+
+    document.getElementById("btn2").addEventListener("click", () => {
+      if(count > 0){
+        count--;
+        updateDisplay();
+      }
+    });
+
+    document.getElementById("btn3").addEventListener("click", () => {
+      count = 0;
+      updateDisplay();
+    });
+  </script>
+</body>
+</html>
