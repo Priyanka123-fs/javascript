@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-do</title>
+  <style>
+    
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap');
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #f1f3f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 350px;
+      transition: 0.3s;
+    }
+
+    .container:hover {
+      box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px, rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-weight: 500;
+      color: #202124;
+    }
+
+    .input-wrapper {
+      display:flex;
+      gap:10px;
+        margin-bottom:20px; 
+    }
+
+    input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: border 0.2s;
+    }
+
+    input:focus {
+      border: 1px solid #4285f4;
+      box-shadow: 0 0 0 2px rgba(66,133,244,0.2);
+    }
+
+    #btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #4285f4;
+      color: white;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    #btn:hover {
+      background: #3367d6;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    li {
+      background: #f8f9fa;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+
+    li:hover {
+      background: #e8f0fe;
+    }
+
+    .completed {
+      text-decoration: line-through;
+      color: #5f6368;
+    }
+
+    .deleteBtn {
+      background: transparent;
+      border: none;
+      color: #d93025;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s, color 0.2s;
+    }
+
+    .deleteBtn:hover {
+      color: #a50e0e;
+      transform: scale(1.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>To-do List</h2>
+    <div class="input-wrapper">
+      <input type="text" id="item" placeholder="Add a new task...">
+      <button type="button" id="btn">Add</button>
+    </div>
+    <ul id="list"></ul>
+  </div>
+
+  <script>
+    const btn = document.getElementById("btn");
+    const item = document.getElementById("item");
+    const list = document.getElementById("list");
+
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+    renderTasks();
+
+    btn.addEventListener("click", () => {
+      if (item.value.trim() === "") return;
+      tasks.push({ text: item.value, completed: false });
+      saveTasks();
+      renderTasks();
+      item.value = "";
+    });
+
+    function saveTasks() {
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+
+    function renderTasks() {
+      list.innerHTML = "";
+      tasks.forEach((task, index) => {
+        const li = document.createElement("li");
+        li.textContent = task.text;
+
+        if (task.completed) li.classList.add("completed");
+        li.addEventListener("click", () => {
+          task.completed = !task.completed;
+          saveTasks();
+          renderTasks();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.textContent = "✖";
+        delBtn.classList.add("deleteBtn");
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          tasks.splice(index, 1);
+          saveTasks();
+          renderTasks();
+        });
+
+        li.appendChild(delBtn);
+        list.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>
